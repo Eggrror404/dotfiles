@@ -1,17 +1,18 @@
 --[ WINDOW RULE ]--
 
 local function match_class(class, props)
-    hl.window_rule {
-        match = { class = class },
-        table.unpack(props),
-    }
+    local rule = { match = { class = class } }
+    for key, value in pairs(props) do
+        rule[key] = value
+    end
+    hl.window_rule(rule)
 end
 
 match_class("[Ww]aydroid.*", { float = true })
 match_class("qalculate-gtk", { float = true })
 match_class("obsidian", { opacity = "0.95" })
 match_class("scrcpy", { tile = true })
-match_class("com.gabm.satty", { no_anim = true })
+match_class("spotify", { no_auto_hdr = true })
 
 hl.window_rule {
     -- Fix some dragging issues with XWayland
